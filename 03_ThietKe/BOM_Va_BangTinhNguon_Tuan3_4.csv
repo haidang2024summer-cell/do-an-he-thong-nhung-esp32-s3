@@ -1,0 +1,32 @@
+STT,Ky hieu PCB,Ten linh kien / Thiet bi,Thong so ky thuat & Footprint,So luong,Phan loai tin hieu,Dien ap (V),Dong TB (mA),Dong Max (mA),Chuc nang & Bao ve
+1,U1,ESP32-S3-DevKitC-1 (N16R8),"Dual-Core 240MHz, 16MB Flash, 8MB PSRAM, BLE 5.0 (2x22 = 44 chan, P2.54mm, Row 22.86mm)",1,"SPI, BLE 5.0, ADC, PWM, GPIO",3.3 (VIN 4.93V),115,240,Vi dieu khien trung tam & BLE 5.0 Dual-Role
+2,LCD1,Man hinh TFT LCD 2.8/3.2 inch ILI9341,"320x240 RGB565, giao tiep 4-wire SPI (Socket 1x09 P2.54mm)",1,SPI + PWM Backlight,3.3 (BL 3.17V),55,70,Hien thi 3 che do: Map / TPMS / Cai nguong
+3,TPMS_F/R,Bo 02 cam bien van lop DJTPMS BLE-TPMS-M2,"Chipset SYSGRATION BLE, 0-6.0 Bar (+-0.1 Bar), -20..85C, Pin CR1632 (Goi 18-byte 0xFF)",2,RF BLE 2.4GHz Advertising,3.0 (Pin rieng),0,0,Do ap suat MEMS & nhiet do NTC 2 lop xe (ngoai PCB)
+4,U2,Module ha ap xung Buck MP1584EN,"Input 4.5-28V -> Chinh co dinh Output 5.25V / 3A (hieu suat ~86%)",1,DC Power Switching,12.0 -> 5.25,6,10,Ha ap 12V ac quy xuong 5.25V (sau D2 con 4.93V)
+5,J1,Domino dau nguon ac quy 12V,"Terminal Block 2P P5.08mm",1,Nguon DC dau vao,12.0 (11-14.4V),0,0,Cong cap nguon 12V sau o khoa xe may
+6,F1,Cau chi tu phuc hoi PTC 1A,"1A hold / 30V DC (Radial P5.08mm)",1,Bao ve qua dong,12.0,0,0,Tu ngat mach khi qua dong / ngan mach phia sau
+7,D1,Diode Schottky SS34 (Chong nguoc cuc),"3A / 40V, sut ap thuan Vf ~ 0.32V (DO-201/SMA)",1,Bao ve nguoc cuc,12.0,0,0,Chong dau nham cuc am/duong ac quy 12V
+8,TVS1,Diode dap xung qua ap SMBJ15A,"Vwm = 15.0V, Vbr = 16.7-18.5V, Vc = 24.4V < 28V max MP1584EN",1,Bao ve qua ap,12.0,0,0,Kep xung cao ap < 24.4V bao ve IC Buck U2 va C1
+9,C1,Tu hoa loc nguon dau vao 12V,"100uF / 35V Electrolytic (> 24.4V Vc cua SMBJ15A, P5.08mm)",1,Loc nguon DC 12V,12.0 (Max 35V),0,0,Tich nang luong & san phang nguon truoc Buck U2
+10,D2,Diode Schottky SS34 (Power OR-ing),"3A / 40V, Vf ~ 0.32V (5.25V -> +5V_SYS = 4.93V)",1,Ghep nguon chong xong ap,5.25 -> 4.93,0,0,Ngan 5V tu cong USB-C xong nguoc ve ngo ra Buck U2
+11,C2,Tu hoa loc nguon he thong +5V_SYS,"100uF / 16V Electrolytic (Radial P2.54mm)",1,Loc nguon DC 5V,4.93,0,0,Giam gon song dau ra Buck va on dinh ap khi coi keu
+12,C3,Tu gom khu nhieu cao tan +5V_SYS,"100nF / 50V Ceramic (P5.08mm)",1,Loc cao tan 5V,4.93,0,0,Loc nhieu xung dong cat cao tan tren bus +5V_SYS
+13,C4,Tu gom decoupling sat chan 3V3 U1,"100nF / 50V Ceramic (P5.08mm)",1,Loc cao tan 3.3V,3.3,0,0,Chong sut ap tuc thoi khi ESP32-S3 phat xung RF BLE
+14,Q2,MOSFET kenh P muc logic AO3401A,"Vds -30V, Id -4A, Rds(on) ~ 0.05 Ohm @ Vgs=-3.3V",1,Tang khuech dai dong PWM,3.3,0,0,Dem cong suat High-side dieu xung den nen LCD1 (sut ap 3mV)
+15,R4,Dien tro cuc Gate Q2,"100 Ohm 1/4W (Axial P7.62mm)",1,Han dong xung Gate,3.3,0,0,Giam dao dong ky sinh khi dong cat PWM 5kHz tu GPIO21
+16,R5,Dien tro keo len cuc Gate Q2,"10 kOhm 1/4W (Axial P7.62mm)",1,Khoa Gate mac dinh,3.3,0,0,Giu Q2 khoa an toan khi GPIO21 o trang thai tro khang cao
+17,R8,Dien tro han dong den nen LCD1,"2.2 Ohm 1/4W (sut ap 0.132V @ 60mA -> V_LED = 3.17V)",1,Han dong LED nen,3.3 -> 3.17,0,0,Dam bao den nen LCD1 dat 100% do sang ngoai troi
+18,LDR1,Quang tro cam bien anh sang GL5528,"10-20 kOhm (sang) / 1 MOhm (toi) (P5.08mm)",1,Analog Input (ADC1),3.3,0.2,0.3,Do cuong do sang moi truong tu dong dieu chinh PWM LCD
+19,R1,Dien tro phan ap quang tro LDR1,"10 kOhm 1/4W (Axial P7.62mm)",1,Cau phan ap ADC,3.3,0,0,Tao dien ap Analog 0-3.3V dua vao chan GPIO7
+20,C6,Tu loc nhieu kenh ADC quang tro,"100nF / 50V Ceramic (P5.08mm)",1,Loc thong thap RC,3.3,0,0,Triet nhieu cao tan tren duong ADC_LDR (GPIO7)
+21,J2 (SW1),Cong cam nut nhan chong nuoc SW1,"Header 1x02 P2.54mm noi nut nhan IP65 Momentary",1,Digital Input (Active-Low),3.3,0,0.3,Bam ngan: Doi man/Tat coi; Nhan giu >=0.7s: Cai nguong
+22,R6,Dien tro keo len nut nhan SW1,"10 kOhm 1/4W (Axial P7.62mm)",1,Pull-up + Loc RC,3.3,0,0,Giu GPIO15 o muc logic HIGH (3.3V) khi chua nhan nut
+23,C5,Tu chong doi tiep diem nut nhan SW1,"100nF / 50V Ceramic (P5.08mm)",1,Hardware Debounce,3.3,0,0,Mach RC (tau = 1ms) triet nhieu doi co khi cua nut SW1
+24,BZ1,Coi bao dong Active Buzzer 5V,"5V DC, >= 85dB, D12mm P7.62mm",1,Chap hanh am thanh,4.93,0,35,Phat am thanh canh bao 2200Hz khi ap suat lop vuot nguong
+25,Q1,Transistor NPN 2N2222,"Ic_max 600mA, Vce 40V (TO-92 P2.54mm)",1,Tang khuech dai dong Low-side,4.93,0,2,Dem dong kich coi BZ1 tu GPIO16 (chung GND he thong)
+26,R2,Dien tro han dong cuc Base Q1,"1 kOhm 1/4W (Axial P7.62mm)",1,Phan cuc Base NPN,3.3,0,2.6,Cap dong Base ~2.6mA dua Q1 vao vung dan bao hoa
+27,R3,Dien tro keo xuong cuc Base Q1,"10 kOhm 1/4W (Axial P7.62mm)",1,Khoa Base mac dinh,0,0,0,Chong coi BZ1 keu nham khi ESP32-S3 dang Reset
+28,D3,Diode xung 1N4148 (Flyback),"100V / 200mA (DO-35 P7.62mm)",1,Bao ve tai cam,4.93,0,0,Dap suat dien dong tu cam nguoc e=-L(di/dt) hai dau coi BZ1
+29,R7,Dien tro han dong den LED1,"220 Ohm 1/4W (Axial P7.62mm)",1,Han dong LED,3.3,0,5.9,Gioi han dong LED1 o muc (3.3-2.0)/220 ~ 5.9mA an toan cho GPIO17
+30,LED1,Den LED Do sieu sang 5mm,"Vf ~ 2.0V, D5mm P2.54mm",1,Digital Output,3.3,0,6,Nhay sang chu ky 320ms canh bao truc quan khi lop nguy hiem
+,,TONG CONG TREN DUONG NGUON +5V_SYS (29 LINH KIEN TREN PCB + 02 VAN BLE),,,,4.93,176,361,"P_avg = 0.87W | P_max = 1.78W (I_bat 12.6V ~ 80-191mA)"

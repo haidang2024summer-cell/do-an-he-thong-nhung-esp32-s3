@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "MotoFP")(type "KiCad")(uri "${KIPRJMOD}/MotoFP.pretty")(options "")(descr "MotoHUD Project Footprints"))
+)

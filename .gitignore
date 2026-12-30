@@ -1,0 +1,6 @@
+# Video demo nặng (>30MB) lưu riêng hoặc đính link Drive khi bảo vệ cuối kỳ
+05_VideoDemo/*.mp4
+*.bak
+*-backups/
+fp-info-cache
+01_BaoCao/DeXuat_16_NguyenHaiDang.pdf

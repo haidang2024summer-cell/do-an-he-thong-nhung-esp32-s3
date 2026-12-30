@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MotoHUD Nav — OpenStreetMap & OSRM</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #080e19; color: #f1f5f9;
+      display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+    }
+    header {
+      background: #0e182a; border-bottom: 1px solid #1e3a5f;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 15px; color: #00eaff; letter-spacing: 0.3px; }
+    .badge {
+      font-size: 12px; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+      background: #3b1219; color: #ff6b6b; border: 1px solid #ef4444;
+    }
+    .badge.ok { background: #0c2e22; color: #34d399; border-color: #10b981; }
+    #map { flex: 1; width: 100%; background: #0b1424; }
+    .panel {
+      background: #0d1626; border-top: 1px solid #1e3a5f;
+      padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-card {
+      background: #132238; border: 1px solid #00c8e8; border-radius: 10px;
+      padding: 8px 12px; display: flex; align-items: center; gap: 12px;
+    }
+    .arrow-box {
+      width: 44px; height: 44px; border-radius: 10px; background: #091526;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: #00eaff; font-weight: bold; flex-shrink: 0;
+    }
+    .step-info { flex: 1; min-width: 0; }
+    .step-dist { font-size: 20px; font-weight: 700; color: #fff; }
+    .step-street { font-size: 13px; color: #facc15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      flex: 1; min-width: 90px; padding: 9px 10px; border-radius: 8px; border: 1px solid #2b4c73;
+      background: #14253d; color: #e2e8f0; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    button:active { transform: scale(0.97); }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.danger { background: #7f1d1d; border-color: #ef4444; color: #fff; }
+    button.success { background: #065f46; border-color: #10b981; color: #fff; }
+    .hint { font-size: 11.5px; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MOTO HUD • OpenStreetMap</h1>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span id="bleStatus" class="badge">BLE: Chưa nối</span>
+      <span id="mqttStatus" class="badge">Đang nối MQTT...</span>
+    </div>
+  </header>
+
+  <div id="map"></div>
+
+  <div class="panel">
+    <div class="step-card">
+      <div class="arrow-box" id="uiArrow">↱</div>
+      <div class="step-info">
+        <div class="step-dist" id="uiDist">Chạm bản đồ chọn đích</div>
+        <div class="step-street" id="uiStreet">Xuất phát: ĐH Kỹ thuật Công nghiệp (TNUT)</div>
+      </div>
+      <div style="text-align:right; font-size:12px; color:#94a3b8;">
+        <div id="uiSpd" style="font-size:17px; color:#fff; font-weight:700;">42 km/h</div>
+        <div>Giới hạn <span id="uiLim" style="color:#f87171; font-weight:700;">50</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button onclick="useRealGPS()">📍 GPS thật</button>
+      <button onclick="prevStep()">◀ Chặng trước</button>
+      <button class="primary" onclick="nextStep()">Chặng kế ▶</button>
+    </div>
+    <div class="row">
+      <button class="primary" onclick="connectWebBLE()">🔗 Nối BLE (Bluefy iOS)</button>
+      <button id="btnSim" class="success" onclick="toggleAutoSim()">▶ Chạy thử lộ trình</button>
+      <button id="btnConn" class="danger" onclick="togglePhoneLink()">Ngắt ĐT (Về TPMS)</button>
+    </div>
+    <div class="hint">iOS mở bằng app <strong>Bluefy – Web BLE Browser</strong> để truyền BLE GATT • Wokwi nhận qua MQTT <code>tnut/k245480106014/hud/nav</code></div>
+  </div>
+
+  <script>
+    const TOPIC = "tnut/k245480106014/hud/nav";
+    let startLatLng = [21.5855, 105.8065]; // ĐH Kỹ thuật Công nghiệp Thái Nguyên
+    let destLatLng  = [21.5942, 105.8440]; // Trung tâm TP Thái Nguyên
+    let steps = [];
+    let stepIdx = 0;
+    let phoneConnected = true;
+    let autoTimer = null;
+    let currentSpeed = 42;
+
+    // 1. Khởi tạo bản đồ Leaflet + OpenStreetMap
+    const map = L.map("map").setView(startLatLng, 14);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap", maxZoom: 19
+    }).addTo(map);
+
+    let startMarker = L.circleMarker(startLatLng, { radius: 8, color: "#fff", fillColor: "#00eaff", fillOpacity: 1 }).addTo(map);
+    let destMarker  = L.marker(destLatLng).addTo(map);
+    let routeLine   = null;
+
+    // 2A. Kết nối trực tiếp BLE GATT tới ESP32-S3 (chạy trên iOS qua trình duyệt Bluefy Web BLE Browser hoặc Android Chrome)
+    const BLE_SVC_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+    const BLE_RX_UUID  = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
+    let bleRxChar = null;
+    const bleStatusEl = document.getElementById("bleStatus");
+
+    async function connectWebBLE() {
+      if (!navigator.bluetooth) {
+        alert("Trình duyệt này không hỗ trợ Web Bluetooth! Trên iPhone/iOS, vui lòng mở trang này bằng ứng dụng miễn phí 'Bluefy – Web BLE Browser' trên App Store.");
+        return;
+      }
+      try {
+        const dev = await navigator.bluetooth.requestDevice({
+          filters: [{ namePrefix: "MotoHUD" }],
+          optionalServices: [BLE_SVC_UUID]
+        });
+        dev.addEventListener("gattserverdisconnected", () => {
+          bleRxChar = null;
+          bleStatusEl.textContent = "BLE: Đã ngắt";
+          bleStatusEl.classList.remove("ok");
+        });
+        const srv = await dev.gatt.connect();
+        const svc = await srv.getPrimaryService(BLE_SVC_UUID);
+        bleRxChar = await svc.getCharacteristic(BLE_RX_UUID);
+        bleStatusEl.textContent = "BLE GATT OK";
+        bleStatusEl.classList.add("ok");
+        publishCurrent();
+      } catch (err) {
+        console.warn("BLE cancel/error:", err);
+      }
+    }
+
+    async function sendBlePayload(jsonText) {
+      if (!bleRxChar) return;
+      try {
+        const bytes = new TextEncoder().encode(jsonText + "\n");
+        if (bleRxChar.writeValueWithoutResponse) await bleRxChar.writeValueWithoutResponse(bytes);
+        else await bleRxChar.writeValue(bytes);
+      } catch (e) { console.warn("BLE write error:", e); }
+    }
+
+    // 2B. Kết nối MQTT qua WebSocket (cầu nối mô phỏng với ESP32-S3 trên Wokwi)
+    const client = mqtt.connect("wss://broker.hivemq.com:8884/mqtt", {
+      clientId: "motohud_ios_" + Math.random().toString(16).slice(2, 8)
+    });
+    const statusEl = document.getElementById("mqttStatus");
+    client.on("connect", () => {
+      statusEl.textContent = "MQTT OK";
+      statusEl.classList.add("ok");
+      fetchRoute();
+    });
+    client.on("offline", () => {
+      statusEl.textContent = "Mất mạng";
+      statusEl.classList.remove("ok");
+    });
+
+    // Bỏ dấu tiếng Việt để hiển thị gọn sắc nét trên ESP32 ILI9341
+    function noAccent(str) {
+      return (str || "Duong noi bo")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d").replace(/Đ/g, "D")
+        .replace(/[^a-zA-Z0-9 \/\-\.]/g, "").trim().slice(0, 22) || "Di thang";
+    }
+
+    function mapDir(mod) {
+      if (!mod) return "S";
+      if (mod.includes("left")) return "L";
+      if (mod.includes("right")) return "R";
+      return "S";
+    }
+
+    function arrowChar(d) { return d === "L" ? "↰" : (d === "R" ? "↱" : "↑"); }
+
+    function fmtDist(m) {
+      if (m >= 1000) return (m / 1000).toFixed(1) + " km";
+      return Math.max(10, Math.round(m / 10) * 10) + " m";
+    }
+
+    function publishCurrent() {
+      if (!phoneConnected) {
+        const offMsg = JSON.stringify({ on: 0 });
+        if (client.connected) client.publish(TOPIC, offMsg);
+        sendBlePayload(offMsg);
+        return;
+      }
+      const st = steps[stepIdx] || { dir: "R", dist: "200 m", street: "Duong 3/2", lim: 50 };
+      const payload = {
+        on: 1,
+        dir: st.dir,
+        dist: st.dist,
+        street: st.street,
+        spd: currentSpeed,
+        lim: st.lim
+      };
+      const jsonText = JSON.stringify(payload);
+      if (client.connected) client.publish(TOPIC, jsonText);
+      sendBlePayload(jsonText);
+      document.getElementById("uiArrow").textContent = arrowChar(st.dir);
+      document.getElementById("uiDist").textContent = st.dist;
+      document.getElementById("uiStreet").textContent = st.street;
+      document.getElementById("uiSpd").textContent = currentSpeed + " km/h";
+      document.getElementById("uiLim").textContent = st.lim;
+    }
+
+    // 3. Gọi OSRM (OpenStreetMap Routing) lấy từng chặng rẽ thật
+    async function fetchRoute() {
+      const url = `https://router.project-osrm.org/route/v1/driving/${startLatLng[1]},${startLatLng[0]};${destLatLng[1]},${destLatLng[0]}?overview=full&geometries=geojson&steps=true`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.routes || !data.routes.length) return;
+        const route = data.routes[0];
+        if (routeLine) map.removeLayer(routeLine);
+        routeLine = L.geoJSON(route.geometry, { style: { color: "#00eaff", weight: 5 } }).addTo(map);
+        map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
+
+        steps = route.legs[0].steps.map(s => ({
+          dir: mapDir(s.maneuver.modifier),
+          dist: fmtDist(s.distance),
+          street: noAccent(s.name),
+          lim: s.distance > 400 ? 60 : 50
+        }));
+        stepIdx = 0;
+        phoneConnected = true;
+        updateConnBtn();
+        publishCurrent();
+      } catch (e) {
+        document.getElementById("uiDist").textContent = "Lỗi tải OSRM";
+      }
+    }
+
+    map.on("click", (e) => {
+      destLatLng = [e.latlng.lat, e.latlng.lng];
+      destMarker.setLatLng(destLatLng);
+      fetchRoute();
+    });
+
+    function useRealGPS() {
+      if (!navigator.geolocation) return alert("Trình duyệt không hỗ trợ GPS!");
+      navigator.geolocation.getCurrentPosition((pos) => {
+        startLatLng = [pos.coords.latitude, pos.coords.longitude];
+        if (pos.coords.speed != null) currentSpeed = Math.round(pos.coords.speed * 3.6);
+        startMarker.setLatLng(startLatLng);
+        map.setView(startLatLng, 15);
+        fetchRoute();
+      }, () => alert("Hãy cấp quyền Vị trí (GPS) cho trình duyệt!"));
+    }
+
+    function nextStep() {
+      if (!steps.length) return;
+      stepIdx = (stepIdx + 1) % steps.length;
+      currentSpeed = 35 + Math.floor(Math.random() * 25);
+      publishCurrent();
+    }
+
+    function prevStep() {
+      if (!steps.length) return;
+      stepIdx = (stepIdx - 1 + steps.length) % steps.length;
+      publishCurrent();
+    }
+
+    function toggleAutoSim() {
+      const btn = document.getElementById("btnSim");
+      if (autoTimer) {
+        clearInterval(autoTimer); autoTimer = null;
+        btn.textContent = "▶ Chạy thử lộ trình";
+      } else {
+        autoTimer = setInterval(nextStep, 2500);
+        btn.textContent = "⏹ Dừng chạy thử";
+      }
+    }
+
+    function updateConnBtn() {
+      const btn = document.getElementById("btnConn");
+      btn.textContent = phoneConnected ? "Ngắt ĐT (Về TPMS)" : "Kết nối lại Map";
+      btn.className = phoneConnected ? "danger" : "success";
+    }
+
+    function togglePhoneLink() {
+      phoneConnected = !phoneConnected;
+      updateConnBtn();
+      publishCurrent();
+    }
+  </script>
+</body>
+</html>

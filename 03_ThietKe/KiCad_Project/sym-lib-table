@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Moto")(type "KiCad")(uri "${KIPRJMOD}/Moto.kicad_sym")(options "")(descr "MotoHUD Project Symbols"))
+)

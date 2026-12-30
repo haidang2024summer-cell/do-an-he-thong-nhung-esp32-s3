@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu Giao Nhiệm Vụ Đồ Án Hệ Thống Nhúng - HK 2026-2</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 12px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 36px 40px;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+    }
+
+    header .org {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin: 8px 0 6px;
+      text-transform: uppercase;
+    }
+
+    header .subtitle {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin-bottom: 8px;
+    }
+
+    ul, ol {
+      margin-left: 22px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+
+    .info-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .info-line {
+      border-bottom: 1px dashed #9ca3af;
+      min-height: 22px;
+      padding-top: 2px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .callout {
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    .callout.warning {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+    }
+
+    .callout.danger {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger);
+    }
+
+    .callout b {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    .week-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    pre.tree {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .sign-box p.role {
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 56px;
+    }
+
+    .sign-box p.name {
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 20px 16px;
+      }
+      .info-grid, .sign-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        padding: 12px 16px;
+        max-width: 100%;
+      }
+      .toolbar {
+        display: none;
+      }
+      h2 {
+        break-after: avoid;
+      }
+      section, table, .callout {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <button class="btn-print" onclick="window.print()">In / Xuất PDF</button>
+    </div>
+
+    <header>
+      <div class="org">Khoa Điện tử &bull; Bộ môn Công nghệ thông tin &bull; Ngành Kỹ thuật máy tính</div>
+      <h1>Phiếu Giao Nhiệm Vụ Đồ Án Hệ Thống Nhúng</h1>
+      <div class="subtitle">Học kỳ 2026-2 &bull; Giảng viên hướng dẫn: Đỗ Duy Cốp</div>
+    </header>
+
+    <section>
+      <h2>1. Thông tin đề tài</h2>
+      <div class="info-grid">
+        <div class="info-item full">
+          <div class="info-label">Tên đề tài:</div><div class="info-line">Thiết kế và chế tạo thiết bị gắn ghi đông xe máy hỗ trợ dẫn đường và giám sát, cảnh báo áp suất lốp</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Sinh viên thực hiện:</div><div class="info-line">Nguyễn Hải Đăng (STT: 16)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Mã sinh viên:</div><div class="info-line">K245480106014</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Giảng viên hướng dẫn:</div>
+          <div class="info-line">Đỗ Duy Cốp</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Học kỳ:</div>
+          <div class="info-line">2026-2</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Mục tiêu và yêu cầu kỹ thuật</h2>
+      <ul>
+        <li>Trình bày rõ mục đích, ý nghĩa và công dụng thực tế của sản phẩm.</li>
+        <li>Mô tả các chức năng chính và ràng buộc hoạt động của hệ thống.</li>
+        <li>Xác định <b>tiêu chí kỹ thuật định lượng</b> để đánh giá (ví dụ: dải đo, sai số cho phép, thời gian đáp ứng, tần số lấy mẫu, điện áp/dòng tiêu thụ).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Nghiên cứu, lựa chọn linh kiện và phân loại tín hiệu</h2>
+      <p>Sinh viên phải lập danh sách linh kiện (BOM) và nắm vững nguyên lý hoạt động của từng thành phần:</p>
+
+      <h3>3.1. Bộ xử lý trung tâm</h3>
+      <ul>
+        <li>Tên, chủng loại vi điều khiển/bo mạch điều khiển và thông số liên quan đến đề tài.</li>
+        <li>Các cổng giao tiếp và phương thức kết nối với thiết bị ngoại vi.</li>
+      </ul>
+
+      <h3>3.2. Các cảm biến</h3>
+      <ul>
+        <li>Tên, chức năng, đại lượng vật lý cần đo và nguyên lý hoạt động.</li>
+        <li>Dải đo, độ chính xác/sai số và loại tín hiệu đầu ra (Analog, Digital, UART, I2C, SPI, RS485...).</li>
+      </ul>
+
+      <h3>3.3. Thiết bị đầu vào (Input) &amp; đầu ra (Output)</h3>
+      <ul>
+        <li><b>Input:</b> Nút nhấn, bàn phím ma trận, công tắc gạt, Jump/DIP Switch... (nguyên lý và cách đọc tín hiệu).</li>
+        <li><b>Output:</b> LED đơn, LED 7 đoạn, LCD/OLED, còi báo (Buzzer)... (nguyên lý và cách điều khiển).</li>
+      </ul>
+
+      <h3>3.4. Thiết bị chấp hành (Actuator)</h3>
+      <ul>
+        <li>Relay, động cơ DC, động cơ bước (Stepper), Servo, van điện từ...</li>
+        <li>Trình bày nguyên lý, phương thức điều khiển và yêu cầu mạch công suất/cách ly.</li>
+      </ul>
+
+      <h3>3.5. Linh kiện và mạch phụ trợ</h3>
+      <ul>
+        <li>Điện trở, tụ điện, transistor, MOSFET, diode, IC nguồn/ổn áp, mạch khuếch đại, cách ly và bảo vệ.</li>
+      </ul>
+
+      <div class="callout warning">
+        <b>Yêu cầu bắt buộc về tín hiệu và nguyên lý module:</b>
+        Sinh viên phải phân biệt được tín hiệu <b>Analog, Digital, PWM</b> và các chuẩn giao tiếp (<b>UART, I2C, SPI, RS485...</b>). Nếu sử dụng module tích hợp sẵn, bắt buộc phải giải thích cấu tạo và nguyên lý hoạt động của thành phần chính bên trong module, cách chuyển đổi đại lượng vật lý sang dữ liệu số — <em>không chỉ biết đấu dây và gọi thư viện có sẵn</em>.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Thiết kế hệ thống, nguồn và an toàn điện</h2>
+      <ul>
+        <li>Xây dựng sơ đồ khối tổng thể, nêu rõ chức năng và luồng tín hiệu giữa các khối.</li>
+        <li>Thiết kế sơ đồ nguyên lý chi tiết, tính toán chọn nguồn cấp (điện áp, dòng cực đại, sụt áp) và linh kiện phụ trợ.</li>
+        <li><b>An toàn điện &amp; bảo vệ:</b> Bắt buộc có phương án bảo vệ ngược cực, quá dòng/quá áp, diode chống dòng ngược cho tải cảm (relay/động cơ) và <b>cách ly điện</b> nếu điều khiển tải AC hoặc công suất lớn.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Thiết kế thuật toán, lập trình và quản lý mã nguồn</h2>
+      <ul>
+        <li>Xây dựng lưu đồ thuật toán xử lý rõ ràng, bao gồm đọc đầu vào, xử lý dữ liệu và điều khiển đầu ra.</li>
+        <li>Xử lý các tình huống bất thường (nhiễu, mất tín hiệu cảm biến, lỗi kết nối) để hệ thống chạy ổn định.</li>
+        <li><b>Quản lý mã nguồn:</b> Bắt buộc lưu trữ code trên Git (hoặc công cụ quản lý phiên bản) có lịch sử commit theo từng tuần để chứng minh quá trình tự thực hiện; chú thích code rõ ràng.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Mô phỏng, thiết kế mạch in (PCB) và chế tạo</h2>
+      <ul>
+        <li><b>Mô phỏng:</b> Khuyến khích/bắt buộc thực hiện trên phần mềm phù hợp (Proteus...) đối với các đề tài kiểm chứng mạch nguyên lý hoặc giao tiếp cơ bản.</li>
+        <li><b>Thiết kế PCB:</b> Bắt buộc với các đề tài yêu cầu chế tạo mạch riêng; kiểm tra đúng đắn sơ đồ nguyên lý trước khi xuất mạch.</li>
+        <li><b>Chế tạo &amp; hoàn thiện:</b> Lắp ráp gọn gàng, chắc chắn, nạp chương trình, hiệu chỉnh và hoàn thiện sản phẩm thực tế.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Kịch bản kiểm thử tối thiểu (Test Plan)</h2>
+      <p>Sinh viên phải tự kiểm thử và ghi nhận kết quả thực tế (bảng số liệu/ảnh chụp) theo ít nhất 4 nhóm tình huống:</p>
+      <ol>
+        <li><b>Trạng thái bình thường:</b> Hoạt động đúng chức năng trong dải làm việc thiết kế.</li>
+        <li><b>Giá trị biên:</b> Kiểm tra tại ngưỡng thấp nhất, cao nhất và điều kiện chuyển trạng thái.</li>
+        <li><b>Tình huống lỗi:</b> Tháo/ngắt một cảm biến hoặc gây nhiễu/mất kết nối — hệ thống phải phát hiện và xử lý an toàn.</li>
+        <li><b>Ổn định &amp; an toàn:</b> Chạy liên tục tối thiểu 15&ndash;30 phút, kiểm tra nhiệt độ linh kiện nguồn/công suất.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>8. Lịch thông qua và báo cáo tiến độ hàng tuần</h2>
+      <p>Mỗi tuần sinh viên <b>bắt buộc</b> báo cáo tiến độ và những gì đã làm được kèm minh chứng thực tế theo bảng sau (mốc tuần điều chỉnh theo lịch đào tạo cụ thể của trường):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 11%;">Tuần</th>
+              <th style="width: 34%;">Nội dung thông qua bắt buộc</th>
+              <th style="width: 28%;">Minh chứng yêu cầu</th>
+              <th style="width: 27%;">Ràng buộc / Lưu ý</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="week-badge">Tuần 1&ndash;2</span></td>
+              <td>Chốt phạm vi, yêu cầu kỹ thuật định lượng, BOM, sơ đồ khối, phân loại tín hiệu.</td>
+              <td>Tài liệu thiết kế + bảng thông số linh kiện.</td>
+              <td>Không đổi phần cứng chính sau mốc này nếu chưa được GVHD duyệt.</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">Tuần 3&ndash;4</span></td>
+              <td>Sơ đồ nguyên lý chi tiết, tính toán nguồn/công suất, mô phỏng / thiết kế PCB.</td>
+              <td>File schematic/PCB, bảng tính dòng/áp, file mô phỏng.</td>
+              <td>Bắt buộc giải thích mạch bảo vệ và cách ly (nếu có).</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">Tuần 5&ndash;7</span></td>
+              <td>Lắp ráp mạch thật, đọc tín hiệu cảm biến/Input và điều khiển Output/Actuator cơ bản.</td>
+              <td>Video quay thực tế + ảnh đo kiểm/log dữ liệu.</td>
+              <td>Phải giải thích được bản chất tín hiệu, không chỉ gọi thư viện.</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">Tuần 8&ndash;10</span></td>
+              <td>Hoàn thiện thuật toán, xử lý ngoại lệ, tích hợp toàn bộ hệ thống.</td>
+              <td>Link repo Git (có commit đều) + bảng Test Plan sơ bộ.</td>
+              <td>Kiểm tra trực tiếp tình huống tháo cảm biến / đổi đầu vào.</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">Tuần 11&ndash;12</span></td>
+              <td>Chạy thử nghiệm tổng thể, hiệu chỉnh, hoàn thiện sản phẩm và quyển báo cáo.</td>
+              <td>Sản phẩm hoàn chỉnh + báo cáo bản nháp cuối + video demo.</td>
+              <td>Duyệt đủ điều kiện mới được xếp lịch bảo vệ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout danger">
+        <b>Chế tài thông qua hàng tuần:</b>
+        Sinh viên vắng thông qua không có lý do chính đáng hoặc không có sản phẩm/minh chứng mới qua <b>2 tuần liên tiếp</b> sẽ bị trừ điểm quá trình hoặc xem xét đình chỉ bảo vệ đồ án.
+      </div>
+    </section>
+
+    <section>
+      <h2>9. Báo cáo kết quả và hồ sơ nộp</h2>
+      <h3>9.1. Nội dung quyển báo cáo</h3>
+      <ul>
+        <li>Giới thiệu đề tài, mục đích và yêu cầu kỹ thuật định lượng.</li>
+        <li>Cơ sở lý thuyết, phân loại tín hiệu và nguyên lý hoạt động bên trong các linh kiện/module.</li>
+        <li>Phân tích, thiết kế sơ đồ khối, sơ đồ nguyên lý, nguồn và mạch bảo vệ.</li>
+        <li>Thiết kế lưu đồ thuật toán và chương trình điều khiển.</li>
+        <li>Kết quả mô phỏng, thiết kế PCB (nếu có) và quá trình chế tạo, lắp ráp.</li>
+        <li>Kết quả kiểm thử theo Test Plan, đánh giá sai số, hạn chế, kết luận và hướng phát triển.</li>
+      </ul>
+
+      <h3>9.2. Cấu trúc thư mục nộp điện tử</h3>
+      <pre class="tree">MSSV_HoTen_TenDeTai/
+├── 01_BaoCao/        (File PDF và Word/DOCX)
+├── 02_MaNguon/       (Toàn bộ code + file README hướng dẫn nạp/build)
+├── 03_ThietKe/       (Schematic, PCB, BOM, ảnh/file mô phỏng)
+├── 04_TaiLieu/       (Datasheet các IC/cảm biến chính)
+└── 05_VideoDemo/     (Video quay liên tục, không cắt ghép, tối đa 5 phút)</pre>
+    </section>
+
+    <section>
+      <h2>10. Tiêu chí bảo vệ và điều kiện không đạt</h2>
+      <p>Khi bảo vệ, sinh viên phải trình diễn sản phẩm thực tế và trả lời được các câu hỏi cốt lõi:</p>
+      <ul>
+        <li>Nếu tháo một cảm biến hoặc mất tín hiệu đầu vào, hệ thống phản ứng thế nào?</li>
+        <li>Nếu thay đổi giá trị đầu vào, đầu ra thay đổi ra sao theo thuật toán?</li>
+        <li>Vi điều khiển nhận, chuyển đổi và xử lý tín hiệu như thế nào?</li>
+        <li>Tại sao lại chọn linh kiện và phương án mạch này thay vì phương án khác?</li>
+      </ul>
+      <div class="callout danger">
+        <b>Điều kiện không đạt (trượt bảo vệ):</b>
+        Sản phẩm không hoạt động khi trình diễn trực tiếp; hoặc phát hiện sao chép mã nguồn/mạch mà không hiểu nguyên lý; hoặc không giải thích được sơ đồ nguyên lý và thuật toán cốt lõi của chính đề tài mình thực hiện.
+      </div>
+    </section>
+
+    <div class="sign-grid">
+      <div class="sign-box">
+        <p class="role">Sinh viên thực hiện</p>
+        <p class="name">(Ký và ghi rõ họ tên)</p>
+      </div>
+      <div class="sign-box">
+        <p class="role">Giảng viên hướng dẫn</p>
+        <p class="name">Đỗ Duy Cốp</p>
+      </div>
+    </div>
+
+    <footer>
+      Phiếu giao nhiệm vụ Đồ án Hệ thống nhúng &bull; Học kỳ 2026-2
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Báo cáo Tiến độ Tuần 3-4 (Bản cập nhật) — Nguyễn Hải Đăng (K245480106014)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm 12mm 17mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11.2pt;
+      line-height: 1.36;
+      color: #000000;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-bottom: 1.5px solid #000;
+      margin-bottom: 7px;
+    }
+    .header-table td {
+      text-align: center;
+      vertical-align: top;
+      padding-bottom: 5px;
+    }
+    .uni-sub { font-size: 10pt; text-transform: uppercase; margin: 0; }
+    .uni-main { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; margin: 2px 0 0 0; }
+    .doc-title { text-align: center; margin: 8px 0 8px 0; }
+    .doc-title h1 { font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 0 0 3px 0; }
+    .doc-title p { font-size: 10.8pt; font-style: italic; margin: 0; }
+
+    table.meta, table.tech {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 9px 0;
+      font-size: 10.3pt;
+    }
+    table.meta td, table.tech th, table.tech td {
+      border: 1px solid #000;
+      padding: 3.8px 6px;
+      vertical-align: top;
+      text-align: justify;
+    }
+    table.tech th {
+      font-weight: bold;
+      text-align: center;
+      background: #ffffff;
+    }
+    table.tech tr { break-inside: avoid; page-break-inside: avoid; }
+    .center { text-align: center !important; }
+    .right { text-align: right !important; }
+
+    h2 {
+      font-size: 11.8pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2px;
+      margin: 11px 0 5px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11.2pt;
+      font-weight: bold;
+      margin: 7px 0 4px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 3.5px 0 5.5px 0; text-align: justify; }
+    ul, ol { margin: 3px 0 7px 0; padding-left: 19px; }
+    li { margin-bottom: 3.5px; text-align: justify; }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.8pt;
+    }
+
+    .formula {
+      border: 1px solid #000;
+      padding: 6px 9px;
+      margin: 5px 0 8px 0;
+      font-family: "Times New Roman", serif;
+      font-size: 10.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .fig-box {
+      text-align: center;
+      margin: 7px 0 9px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .fig-box img {
+      max-width: 100%;
+      border: 1px solid #000;
+      background: #ffffff;
+    }
+    .fig-cap {
+      font-size: 10.2pt;
+      font-style: italic;
+      margin-top: 3px;
+      text-align: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 8px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .grid-2 .cell {
+      border: 1px solid #000;
+      padding: 4px;
+      text-align: center;
+      background: #ffffff;
+    }
+    .grid-2 .cell img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #000;
+    }
+    .grid-2 .cell-cap {
+      font-size: 9.8pt;
+      margin-top: 3px;
+      font-weight: bold;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .sign-table {
+      width: 100%;
+      margin-top: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sign-table td {
+      width: 50%;
+      text-align: center;
+      vertical-align: top;
+      font-size: 11pt;
+    }
+  </style>
+</head>
+<body>
+
+  <table class="header-table">
+    <tr>
+      <td style="width: 52%;">
+        <p class="uni-sub">ĐẠI HỌC THÁI NGUYÊN</p>
+        <p class="uni-main">TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP</p>
+      </td>
+      <td style="width: 48%;">
+        <p class="uni-sub">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+        <p class="uni-main">Độc lập - Tự do - Hạnh phúc</p>
+      </td>
+    </tr>
+  </table>
+
+  <div class="doc-title">
+    <h1>BÁO CÁO TIẾN ĐỘ THÔNG QUA TUẦN 3 – 4 (BẢN CẬP NHẬT HOÀN THIỆN)</h1>
+    <p>Học phần: Đồ án Hệ thống nhúng (HK 2026-2) — Thiết kế KiCad (ERC/DRC = 0 lỗi), Bảo vệ điện, Tính toán nguồn &amp; Mô phỏng Wokwi</p>
+  </div>
+
+  <table class="meta">
+    <tr>
+      <td colspan="2"><strong>Tên đề tài:</strong> Thiết kế và chế tạo thiết bị gắn ghi đông xe máy hỗ trợ dẫn đường và giám sát, cảnh báo áp suất lốp.</td>
+    </tr>
+    <tr>
+      <td style="width: 55%;"><strong>Sinh viên thực hiện:</strong> Nguyễn Hải Đăng &nbsp;(STT: 16)</td>
+      <td style="width: 45%;"><strong>Mã sinh viên:</strong> K245480106014</td>
+    </tr>
+    <tr>
+      <td><strong>Giảng viên hướng dẫn:</strong> ThS. Đỗ Duy Cốp</td>
+      <td><strong>Phiên bản:</strong> Rev 2.0</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>Kho mã nguồn &amp; Thiết kế Git:</strong> <a href="https://github.com/haidang2024summer-cell/do-an-he-thong-nhung-esp32-s3" style="color:#000; text-decoration:underline;">https://github.com/haidang2024summer-cell/do-an-he-thong-nhung-esp32-s3</a></td>
+    </tr>
+  </table>
+
+  <h2>1. Sơ đồ nguyên lý KiCad, quy hoạch 44 chân MCU và danh mục 29 linh kiện PCB</h2>
+  <p>Tiếp thu nhận xét của Giảng viên hướng dẫn, toàn bộ hồ sơ phần cứng đã được thiết kế lại chính thức trên phần mềm <strong>KiCad E.D.A 10.0.9</strong> (<code>MotoHUD_ESP32S3.kicad_sch</code> và <code>.kicad_pcb</code>), đồng bộ 100% giữa sơ đồ nguyên lý và mạch in gồm đầy đủ <strong>29 linh kiện trên PCB</strong> (bổ sung trọn bộ <code>R1..R8</code> và <code>C1..C6</code>) cùng 02 van cảm biến áp suất lốp không dây BLE bên ngoài. Hệ thống chia làm 05 khối chức năng: (1) Khối nguồn 12V xe máy, bảo vệ 5 lớp và hạ áp xung Buck <code>MP1584EN (5.25V)</code>; (2) Khối cảm biến ánh sáng <code>LDR1</code> và nút nhấn chống nước <code>SW1</code>; (3) Khối vi điều khiển trung tâm <code>ESP32-S3-DevKitC-1 (N16R8, 44 chân)</code>; (4) Khối màn hình <code>TFT LCD 2.8"/3.2" ILI9341 (320×240 SPI)</code> kèm tầng khuếch đại dòng đèn nền P-MOSFET <code>Q2 (AO3401A)</code>; và (5) Khối chấp hành còi báo động <code>BZ1 (5V)</code> qua tầng khuếch đại dòng <code>Q1 (2N2222)</code> và <code>LED1</code>.</p>
+
+  <div class="fig-box">
+    <img src="../03_ThietKe/MotoHUD_ESP32S3.svg" alt="Sơ đồ nguyên lý KiCad 10.0.9" />
+    <div class="fig-cap">Hình 1. Sơ đồ nguyên lý chi tiết toàn hệ thống xuất trực tiếp từ KiCad 10.0.9 (Kiểm tra ERC: 0 Errors, 0 Warnings)</div>
+  </div>
+
+  <h3>Bảng 1. Quy hoạch chân chuẩn trên bo ESP32-S3-DevKitC-1 (2 hàng × 22 chân = 44 chân) và phân loại tín hiệu</h3>
+  <p>Bo thực tế <code>ESP32-S3-DevKitC-1 v1.1</code> gồm <strong>22 chân mỗi bên</strong> (khoảng cách hai hàng chân <code>22.86 mm</code>, bước chân <code>2.54 mm</code>). Đúng theo sơ đồ chân của hãng Espressif, các chân <code>GPIO9</code> đến <code>GPIO14</code> nằm <strong>cùng hàng bên trái (Header J1)</strong> với chân nguồn <code>3V3</code> và <code>5V</code>, còn chân <code>GPIO21</code> nằm ở hàng bên phải (Header J3):</p>
+  <table class="tech">
+    <thead>
+      <tr>
+        <th style="width: 19%;">Vị trí chân vật lý (44P)</th>
+        <th style="width: 15%;">Tên chân MCU</th>
+        <th style="width: 22%;">Linh kiện kết nối</th>
+        <th style="width: 16%;">Bản chất tín hiệu</th>
+        <th style="width: 28%;">Chức năng trong hệ thống</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">Hàng trái (Pin 1, 2)<br>Hàng trái (Pin 21)</td>
+        <td class="center"><code>3V3_1, 3V3_2</code><br><code>5V (VIN)</code></td>
+        <td>Bus <code>+3V3</code>, tụ lọc <code>C4</code><br>Bus <code>+5V_SYS (4.93V)</code></td>
+        <td class="center">Nguồn DC</td>
+        <td>Nhận nguồn <code>4.93V</code> sau Diode <code>D2</code>; LDO nội cấp ra <code>3.3V</code> cho toàn mạch logic và LCD.</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng trái (Pin 22)<br>Hàng phải (Pin 23, 43, 44)</td>
+        <td class="center"><code>GND_1..GND_4</code></td>
+        <td>Mặt phẳng phủ đồng <code>GND</code> lớp dưới (<code>B.Cu</code>)</td>
+        <td class="center">Tham chiếu 0V</td>
+        <td>Nối chung điểm 0V toàn mạch giảm trở kháng đất và chống nhiễu cao tần.</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng trái<br>(Pin 15 → Pin 20)</td>
+        <td class="center"><code>GPIO9..GPIO14</code></td>
+        <td><code>LCD1</code>: <code>RST(9)</code>, <code>CS(10)</code>, <code>MOSI(11)</code>, <code>SCK(12)</code>, <code>MISO(13)</code>, <code>DC(14)</code></td>
+        <td class="center">Số nối tiếp đồng bộ (<strong>SPI</strong>)</td>
+        <td>Truyền dữ liệu đồ họa RGB565 tốc độ cao sang màn hình <code>ILI9341 320×240</code> (cùng phía với chân <code>3V3</code>).</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng trái (Pin 7)</td>
+        <td class="center"><code>GPIO7</code> (ADC1)</td>
+        <td>Cầu phân áp <code>LDR1</code>, <code>R1 (10kΩ)</code>, tụ lọc <code>C6 (100nF)</code></td>
+        <td class="center">Tương tự (<strong>ADC 12-bit</strong>)</td>
+        <td>Đo điện áp liên tục (<code>0–3.3V</code> → <code>0–4095</code>) theo ánh sáng môi trường để tự chỉnh độ sáng màn hình.</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng trái (Pin 8)</td>
+        <td class="center"><code>GPIO15</code></td>
+        <td>Nút nhấn <code>SW1 (J2)</code>, trở kéo <code>R6 (10kΩ)</code>, tụ <code>C5 (100nF)</code></td>
+        <td class="center">Số đầu vào (<strong>Digital In</strong>)</td>
+        <td>Active-Low có lọc chống dội phần cứng RC (<code>&tau; = 1 ms</code>): bấm ngắn đổi chế độ/tắt còi, giữ 0.7s cài ngưỡng.</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng trái (Pin 9)</td>
+        <td class="center"><code>GPIO16</code></td>
+        <td>Qua <code>R2 (1kΩ)</code>, <code>R3 (10kΩ)</code> tới <code>Q1 (2N2222)</code>, <code>BZ1</code>, <code>D3</code></td>
+        <td class="center">Số đầu ra / Chấp hành</td>
+        <td>Điều khiển tầng khuếch đại dòng <code>Q1</code> đóng cắt dòng 5V cho còi báo động khi lốp vượt ngưỡng.</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng trái (Pin 10)</td>
+        <td class="center"><code>GPIO17</code></td>
+        <td>Qua trở hạn dòng <code>R7 (220Ω)</code> tới <code>LED1</code> (Đỏ 5mm)</td>
+        <td class="center">Số đầu ra (<strong>Digital Out</strong>)</td>
+        <td>Nháy sáng chu kỳ 320 ms cảnh báo trực quan; dòng <code>(3.3 - 2.0)/220 &approx; 5.9 mA</code> an toàn cho GPIO.</td>
+      </tr>
+      <tr>
+        <td class="center">Hàng phải (Pin 40)</td>
+        <td class="center"><code>GPIO21</code></td>
+        <td>Qua <code>R4 (100Ω)</code>, <code>R5 (10kΩ)</code> tới Gate <code>Q2 (AO3401A)</code>, <code>R8</code></td>
+        <td class="center">Điều xung (<strong>PWM 5kHz</strong>)</td>
+        <td>Điều khiển tầng đệm P-MOSFET <code>Q2</code> (Active-Low) cấp dòng đèn nền <code>LCD1</code> đạt đủ <code>3.17V</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 2. Danh mục đầy đủ 29 linh kiện trên bo mạch PCB và 02 cảm biến không dây (BOM)</h3>
+  <table class="tech">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Ký hiệu</th>
+        <th style="width: 28%;">Tên linh kiện</th>
+        <th style="width: 24%;">Giá trị / Thông số chuẩn</th>
+        <th style="width: 8%;">SL</th>
+        <th style="width: 26%;">Vai trò trong mạch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center"><code>U1</code></td>
+        <td>Bo ESP32-S3-DevKitC-1 (N16R8)</td>
+        <td>16MB Flash, 8MB PSRAM, 44 chân</td>
+        <td class="center">01</td>
+        <td>Vi điều khiển trung tâm &amp; thu phát BLE 5.0 Dual-Role.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>U2</code></td>
+        <td>Module hạ áp xung Buck MP1584EN</td>
+        <td>Vào 4.5–28V; chỉnh ra <strong>5.25V</strong> / 3A</td>
+        <td class="center">01</td>
+        <td>Hạ áp nguồn ắc quy 12V xuống 5.25V hiệu suất ~86%.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>LCD1</code></td>
+        <td>Màn hình TFT LCD 2.8"/3.2" ILI9341</td>
+        <td>320×240 RGB565, giao tiếp SPI 9 chân</td>
+        <td class="center">01</td>
+        <td>Hiển thị bản đồ dẫn đường, áp suất lốp và cài đặt.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>J1, J2</code></td>
+        <td>Domino nguồn 12V &amp; Header nút SW1</td>
+        <td>Domino 2P 5.08mm; Header 2P 2.54mm</td>
+        <td class="center">02</td>
+        <td>Đấu nguồn ắc quy 12V (<code>J1</code>) và nút chống nước IP65 (<code>J2</code>).</td>
+      </tr>
+      <tr>
+        <td class="center"><code>F1</code></td>
+        <td>Cầu chì tự phục hồi Polyfuse PTC</td>
+        <td><code>1A hold / 30V DC</code></td>
+        <td class="center">01</td>
+        <td>Tự ngắt bảo vệ quá dòng và ngắn mạch đầu vào 12V.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>D1, D2</code></td>
+        <td>Diode xung Schottky công suất</td>
+        <td><code>SS34 (3A / 40V, V_F &approx; 0.32V)</code></td>
+        <td class="center">02</td>
+        <td><code>D1</code>: Chống đấu ngược cực 12V; <code>D2</code>: OR-ing chống xông áp USB.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>TVS1</code></td>
+        <td>Diode dập xung quá áp một chiều</td>
+        <td><strong><code>SMBJ15A</code></strong> (<code>V_WM=15V, V_C=24.4V</code>)</td>
+        <td class="center">01</td>
+        <td>Kẹp xung cao áp <code>&le; 24.4V</code> bảo vệ an toàn cho <code>MP1584EN (28V)</code>.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>C1, C2</code></td>
+        <td>Tụ hóa lọc nguồn đầu vào &amp; đầu ra</td>
+        <td><code>C1</code>: <strong><code>100&mu;F/35V</code></strong>; <code>C2</code>: <code>100&mu;F/16V</code></td>
+        <td class="center">02</td>
+        <td>San phẳng gợn sóng trước và sau mạch hạ áp xung Buck.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>C3..C6</code></td>
+        <td>Tụ gốm khử nhiễu &amp; chống dội</td>
+        <td><code>100nF / 50V</code> (04 tụ độc lập trên PCB)</td>
+        <td class="center">04</td>
+        <td><code>C3, C4</code>: Lọc cao tần 5V/3.3V; <code>C5</code>: Chống dội <code>SW1</code>; <code>C6</code>: Lọc ADC.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Q2</code></td>
+        <td>MOSFET kênh P mức logic</td>
+        <td><strong><code>AO3401A</code></strong> (<code>R_DS(on) &approx; 0.05&Omega;</code>)</td>
+        <td class="center">01</td>
+        <td>Tầng khuếch đại dòng High-side điều xung đèn nền <code>LCD1</code>.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Q1, D3</code></td>
+        <td>Transistor NPN &amp; Diode Flyback</td>
+        <td><code>Q1: 2N2222</code>; <code>D3: 1N4148</code></td>
+        <td class="center">02</td>
+        <td><code>Q1</code>: Tầng khuếch đại dòng kích còi; <code>D3</code>: Dập xung tự cảm còi.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>R1..R8</code></td>
+        <td>Hệ thống điện trở phân cực &amp; hạn dòng</td>
+        <td><code>R1,R3,R5,R6=10k&Omega;</code>; <code>R2=1k&Omega;</code>; <code>R4=100&Omega;</code>; <code>R7=220&Omega;</code>; <strong><code>R8=2.2&Omega;</code></strong></td>
+        <td class="center">08</td>
+        <td>Phân áp LDR, kéo lên/xuống chống kích nhầm, hạn dòng Gate/Base, LED1 và đèn nền LCD.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>LDR1, BZ1, LED1</code></td>
+        <td>Quang trở, Còi báo động &amp; LED đỏ</td>
+        <td><code>GL5528</code>; <code>Active Buzzer 5V</code>; <code>LED 5mm</code></td>
+        <td class="center">03</td>
+        <td>Thu nhận ánh sáng môi trường và phát cảnh báo âm thanh + ánh sáng.</td>
+      </tr>
+      <tr>
+        <td class="center"><em>TPMS_F/R</em></td>
+        <td><em>Cảm biến van lốp BLE gắn ngoài</em></td>
+        <td><strong><code>DJTPMS BLE-TPMS-M2</code></strong> (Pin CR1632)</td>
+        <td class="center"><em>02</em></td>
+        <td><em>Vặn trực tiếp đầu van lốp trước/sau, phát quảng bá BLE 2.4GHz.</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Hiệu chỉnh mạch bảo vệ an toàn điện (SMBJ15A, C1 35V) và tầng khuếch đại dòng</h2>
+  <ol>
+    <li><strong>Chọn lại Diode dập xung <code>TVS1 = SMBJ15A</code> và tụ lọc đầu vào <code>C1 = 100 &mu;F / 35V</code>:</strong>
+      <ul>
+        <li>Hệ thống điện xe máy có điện áp ắc quy danh định <code>12.6V</code> và điện áp khi máy phát sạc cực đại đạt <code>14.2V – 14.4V</code>, trong khi IC hạ áp <code>MP1584EN</code> có giới hạn chịu áp đầu vào tuyệt đối là <strong><code>28.0V</code></strong>. Ở thiết kế cũ, việc chọn <code>SMBJ18A</code> có điện áp kẹp đỉnh tới <code>29.2V &gt; 28.0V</code> và tụ <code>C1 (25V)</code> sẽ không bảo vệ được IC và tụ khi có xung quá áp lớn.</li>
+        <li>Trong bản cập nhật này, <code>TVS1</code> được thay bằng <strong><code>SMBJ15A</code></strong> có điện áp làm việc ngược <code>V_WM = 15.0V</code> (lớn hơn mức sạc <code>14.4V</code> nên hoàn toàn không dẫn rò trong chế độ vận hành bình thường), điện áp bắt đầu đánh thủng <code>V_BR = 16.7V – 18.5V</code>, và <strong>điện áp kẹp cực đại <code>V_C = 24.4V</code></strong> (ở dòng xung đỉnh <code>I_PP = 24.6A</code>). Mức kẹp <code>24.4V</code> nằm dưới ngưỡng chịu đựng <code>28.0V</code> của <code>MP1584EN</code>. Đồng thời, tụ lọc nguồn đầu vào <code>C1</code> được nâng cấp lên <strong><code>100 &mu;F / 35V</code></strong> (cao hơn mức kẹp <code>24.4V</code> tới <code>43%</code>), đảm bảo an toàn tuyệt đối cho cả tụ và IC Buck.</li>
+      </ul>
+    </li>
+    <li><strong>Các lớp bảo vệ quá dòng, chống ngược cực và ghép nguồn kép:</strong> Cầu chì tự phục hồi <code>F1 (PTC 1A/30V)</code> tự động ngắt khi chạm chập; Diode Schottky <code>D1 (SS34)</code> chống đấu nhầm cực ắc quy; Diode Schottky OR-ing <code>D2 (SS34)</code> ngăn điện áp <code>5V</code> từ cáp nạp/demo <code>USB-C</code> xông ngược về ngõ ra <code>OUT+</code> của mạch Buck <code>U2</code>.</li>
+    <li><strong>Chuẩn hóa thuật ngữ tầng khuếch đại dòng <code>Q1, Q2</code> và bảo vệ tải cảm <code>D3</code>:</strong> Do cực Emitter của <code>Q1</code> và nguồn tham chiếu của <code>Q2</code> vẫn nối chung mặt phẳng <code>GND</code> với <code>ESP32-S3</code> (không dùng Optocoupler tách đất), <code>Q1 (2N2222 NPN)</code> và <code>Q2 (AO3401A P-MOSFET)</code> đóng vai trò là <strong>tầng khuếch đại dòng / đệm công suất (Current Amplification / Buffer Stage)</strong> giúp chân GPIO (chỉ cấp tối đa ~15–20 mA) điều khiển an toàn tải còi <code>35 mA</code> và đèn nền LCD <code>60 mA</code>. Hai đầu còi điện từ <code>BZ1</code> có mắc song song ngược <strong>Diode xung <code>D3 (1N4148)</code></strong> để dập suất điện động tự cảm ngược <code>e = -L&middot;(di/dt)</code> khi <code>Q1</code> ngắt.</li>
+  </ol>
+
+  <h2>3. Tính toán đồng bộ nguồn Buck 5.25V và thiết kế lại tầng đèn nền LCD (AO3401A)</h2>
+  <div class="formula">
+    <strong>1. Thống nhất điện áp đầu ra mạch Buck <code>U2 (5.25V)</code> và cân bằng công suất hệ thống:</strong><br>
+    • Toàn bộ sơ đồ nguyên lý, BOM và tính toán đã thống nhất chỉnh cố định ngõ ra module Buck <code>U2 (MP1584EN)</code> ở mức <strong><code>V_BUCK = 5.25 V</code></strong>. Sau khi đi qua Diode Schottky OR-ing <code>D2 (SS34, V_F &approx; 0.32 V</code> ở dòng <code>0.36 A</code>), điện áp trên đường nguồn hệ thống đạt <strong><code>+5V_SYS = 5.25 - 0.32 = 4.93 V</code></strong> (nằm chuẩn trong dải đầu vào <code>4.3 V – 5.5 V</code> của IC ổn áp LDO <code>3.3V</code> trên bo DevKit và cấp đủ áp cho còi <code>BZ1</code>).<br>
+    • Tổng dòng tiêu thụ trên bus <code>+5V_SYS</code>: Trung bình <code>I_avg = 176 mA</code> (<code>P_avg = 4.93V &times; 0.176A = 0.87 W</code>); Cực đại khi phát BLE + đèn nền 100% + còi kêu: <code>I_max = 361 mA</code> (<code>P_max = 4.93V &times; 0.361A = 1.78 W</code>). Với hiệu suất Buck <code>&eta; &approx; 86%</code>, công suất tỏa nhiệt trên <code>U2</code> chỉ là <code>P_loss = 1.78 &times; (1/0.86 - 1) &approx; 0.29 W</code> (thấp hơn 11 lần so với mức <code>3.23 W</code> nếu dùng ổn áp tuyến tính <code>LM7805</code> ở <code>V_bat = 14.2V</code>). Dòng phía ắc quy đạt <code>80 – 191 mA</code> &rArr; chọn cầu chì <code>F1 = PTC 1A</code> và dây dẫn <code>22 AWG</code> (sụt áp dây <code>0.025 V &ll; 5%</code>).<br><br>
+    <strong>2. Tính toán lại tầng đệm đèn nền màn hình <code>LCD1</code> đảm bảo độ sáng 100% ngoài nắng:</strong><br>
+    • Ở phương án cũ dùng BJT <code>PNP + R8 (10 &Omega;)</code>, ở dòng đèn nền <code>I_BL = 60 mA</code> tổng sụt áp lên tới <code>V_EC(sat) + I_BL &times; 10&Omega; &approx; 0.2V + 0.6V = 0.8V</code>, khiến chân <code>LED</code> chỉ còn <code>~2.5V</code> làm màn hình bị tối.<br>
+    • Phương án hoàn thiện thay <code>Q2</code> bằng <strong>P-Channel MOSFET mức logic <code>AO3401A</code></strong> (<code>V_GS(th) &approx; -0.9V</code>, nội trở dẫn cực thấp <code>R_DS(on) &approx; 0.05 &Omega;</code> tại <code>V_GS = -3.3V</code>) kết hợp điện trở hạn dòng <strong><code>R8 = 2.2 &Omega;</code></strong> (cùng trở hạn xung Gate <code>R4 = 100 &Omega;</code> và trở kéo khóa Gate <code>R5 = 10 k&Omega;</code>). Tại dòng định mức <code>I_BL = 60 mA = 0.06 A</code> (Duty Cycle PWM = 100%):<br>
+    &nbsp;&nbsp;&nbsp;&bull; Sụt áp trên MOSFET <code>Q2</code>: <code>&Delta;V_Q2 = I_BL &times; R_DS(on) = 0.06 A &times; 0.05 &Omega; = 0.003 V (3 mV)</code>.<br>
+    &nbsp;&nbsp;&nbsp;&bull; Sụt áp trên điện trở <code>R8</code>: <code>&Delta;V_R8 = I_BL &times; R8 = 0.06 A &times; 2.2 &Omega; = 0.132 V</code>.<br>
+    &nbsp;&nbsp;&nbsp;&bull; Điện áp thực tế cấp vào chân <code>LED</code> của module <code>ILI9341</code>: <strong><code>V_LED = 3.300 - (0.003 + 0.132) = 3.165 V &approx; 3.17 V</code></strong>.<br>
+    • Mức <code>3.17 V</code> đáp ứng chuẩn điện áp thuận định mức (<code>3.1 V – 3.2 V</code>) của dàn LED trắng nền trên module TFT (module đã có sẵn trở cân bằng nội nối tiếp LED), giúp màn hình phát huy tối đa độ sáng khi di chuyển ban ngày.
+  </div>
+
+  <h2>4. Thiết kế mạch in PCB 2 lớp trên KiCad 10.0.9 và kết quả kiểm tra ERC, DRC = 0 lỗi</h2>
+  <p>Bản vẽ mạch in PCB 2 lớp (kích thước <code>111.76 mm × 83.82 mm</code> trên nền FR-4 dày <code>1.6 mm</code>) đã được thiết kế và đi dây trực tiếp trong <code>MotoHUD_ESP32S3.kicad_pcb</code> với <strong>632 đoạn đường đồng</strong> và <strong>08 lỗ xuyên lớp (Via)</strong>, khắc phục triệt để toàn bộ các lỗi ở bản nháp trước:</p>
+  <ul>
+    <li><strong>Không còn bất kỳ đường mạch nào cắt nhau trên cùng một lớp đồng:</strong> Các đường <code>SPI (GPIO9..GPIO14)</code> đi song song thẳng từ hàng chân trái <code>U1</code> sang <code>LCD1</code> trên lớp <code>F.Cu</code>; các đường <code>GPIO7, GPIO15, GPIO16, GPIO17</code>, đường nguồn <code>+12V_PROT</code>, <code>+5V_SYS</code>, <code>+3V3</code> được tách lớp <code>F.Cu / B.Cu</code> qua Via rõ ràng. Hai chân của tụ <code>C1</code>, hai chân còi <code>BZ1</code> và hai chân Diode <code>D3</code> hoàn toàn độc lập đúng netlist.</li>
+    <li><strong>Đúng Footprint 44 chân thực tế của <code>U1</code> và tuân thủ nghiêm ngặt vùng cấm ăng-ten:</strong> Footprint <code>ESP32_S3_DevKitC_1_44P</code> có đúng 2 hàng × 22 lỗ khoan (<code>0.8 mm</code>, khoảng cách hàng <code>22.86 mm</code>) cắm vừa khít bo thật. Vùng <code>BLE_ANTENNA_KEEPOUT</code> được khai báo bằng đối tượng <code>Keepout Zone</code> chuẩn của KiCad trên cả <code>F.Cu</code> và <code>B.Cu</code> (cấm đường mạch, cấm Via, cấm phủ đồng GND; hoàn toàn không có đường <code>3.3V</code> chạy dưới ăng-ten).</li>
+    <li><strong>Kết quả chạy công cụ kiểm tra tự động <code>kicad-cli 10.0.9</code> (đính kèm file <code>ERC_Report.rpt</code> &amp; <code>DRC_Report.rpt</code>):</strong>
+      <code>ERC messages: 0 Errors, 0 Warnings</code> &nbsp;|&nbsp; <code>DRC: Found 0 DRC violations, 0 unconnected pads, 0 schematic parity issues, 0 Footprint errors</code>.</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="cell">
+      <img src="../03_ThietKe/PCB_Top_FCu_KiCad.svg" alt="Lớp đồng trên F.Cu KiCad" />
+      <div class="cell-cap">Hình 2a. Lớp đồng mặt trên (F.Cu &amp; F.SilkS) — 0 giao cắt</div>
+    </div>
+    <div class="cell">
+      <img src="../03_ThietKe/PCB_Bottom_BCu_KiCad.svg" alt="Lớp đồng dưới B.Cu KiCad" />
+      <div class="cell-cap">Hình 2b. Lớp dưới (B.Cu) — Phủ đồng GND &amp; cắt trống vùng Ăng-ten</div>
+    </div>
+  </div>
+
+  <div class="fig-box">
+    <img src="../03_ThietKe/PCB_3D_Top_KiCad.png" alt="Mô hình 3D Raytracing PCB từ KiCad 10" style="max-height: 220px; width: auto;" />
+    <div class="fig-cap">Hình 3. Mô hình 3D bo mạch PCB 2 lớp kết xuất trực tiếp từ KiCad 10.0.9 (đầy đủ 29 linh kiện và vùng cấm phủ đồng ăng-ten BLE)</div>
+  </div>
+
+  <h2>5. Làm rõ giao thức BLE cảm biến lốp, ứng dụng iOS và lý do chọn ESP32-S3</h2>
+  <ol>
+    <li><strong>Model van cảm biến áp suất lốp và cấu trúc gói tin quảng bá BLE 18-byte:</strong>
+      Hệ thống sử dụng bộ 02 van cảm biến gắn ngoài <strong><code>DJTPMS BLE-TPMS-M2</code></strong> (chipset <code>SYSGRATION / Silergy</code>, pin cúc áo <code>CR1632</code>, dải đo <code>0 – 6.0 bar</code>). Cảm biến hoạt động ở chế độ <em>BLE Broadcaster</em> không cần ghép nối, phát định kỳ gói tin <code>ADV_NONCONN_IND</code> chứa trường <strong><code>Manufacturer Specific Data (AD Type = 0xFF)</code> dài 18 byte</strong> được hàm <code>decodeBleTpmsFrame()</code> giải mã theo bảng sau:</li>
+  </ol>
+
+  <table class="tech">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Vị trí Byte</th>
+        <th style="width: 24%;">Tên trường dữ liệu</th>
+        <th style="width: 24%;">Giá trị mẫu (Hex)</th>
+        <th style="width: 38%;">Quy tắc giải mã trong Firmware ESP32-S3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center"><code>Byte 0..1</code></td>
+        <td>Company ID Header</td>
+        <td class="center"><code>0x00, 0x01</code></td>
+        <td>Nhận diện đúng khung dữ liệu cảm biến dòng <code>BLE-TPMS-M2</code>.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Byte 2</code></td>
+        <td>Mã vị trí bánh xe</td>
+        <td class="center"><code>0x80</code> / <code>0x81</code></td>
+        <td><code>0x80</code> = Lốp trước (Front); <code>0x81</code> = Lốp sau (Rear).</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Byte 3..7</code></td>
+        <td>Định danh Sensor ID</td>
+        <td class="center"><code>5 byte MAC suffix</code></td>
+        <td>Đối chiếu mã ID cặp van của chủ xe để không nhận nhầm xe bên cạnh.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Byte 8..11</code></td>
+        <td>Áp suất khí lốp (Pa)</td>
+        <td class="center"><code>0xE0 0x5B 0x03 0x00</code></td>
+        <td><code>uint32_t</code> Little-Endian (<code>220128 Pa</code>) &rArr; chia <code>100000.0</code> = <strong><code>2.2 bar</code></strong>.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Byte 12..15</code></td>
+        <td>Nhiệt độ lốp (0.01 &deg;C)</td>
+        <td class="center"><code>0x48 0x0D 0x00 0x00</code></td>
+        <td><code>int32_t</code> Little-Endian (<code>3400</code>) &rArr; chia <code>100.0</code> = <strong><code>34.0 &deg;C</code></strong>.</td>
+      </tr>
+      <tr>
+        <td class="center"><code>Byte 16..17</code></td>
+        <td>Pin (%) &amp; Cờ rò khí</td>
+        <td class="center"><code>0x5F, 0x00</code></td>
+        <td><code>Byte 16 = 95%</code> pin; <code>Byte 17 = 0x01</code> kích báo động xì hơi nhanh tức thì.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ol start="2">
+    <li><strong>Ứng dụng gửi dữ liệu dẫn đường từ điện thoại iOS xuống ESP32-S3:</strong>
+      Do trình duyệt mặc định <strong>Safari trên iOS (WebKit) không hỗ trợ chuẩn Web Bluetooth API</strong>, điện thoại iPhone sẽ mở ứng dụng WebApp dẫn đường mã nguồn mở của đề tài (<code>phone_nav_webapp.html</code> dùng bản đồ <code>OpenStreetMap + OSRM</code>) thông qua ứng dụng trình duyệt chuyên dụng miễn phí trên App Store là <strong><code>Bluefy – Web BLE Browser</code></strong>. Trình duyệt <code>Bluefy</code> cung cấp đầy đủ API <code>navigator.bluetooth</code> trên iOS, cho phép trang web kết nối trực tiếp tới dịch vụ <strong>BLE GATT Nordic UART (<code>UUID: 6E400001-B5A3-F393-E0A9-E50E24DCCA9E</code>)</strong> trên <code>ESP32-S3</code> và ghi gói JSON hướng rẽ (<code>{"on":1,"dir":"R","dist":"200 m","street":"Duong 3/2","spd":42,"lim":50}</code>) qua đặc tính <code>RX Characteristic (6E400002-...)</code>. Trên Android, người dùng mở trực tiếp bằng trình duyệt <code>Google Chrome</code>.</li>
+    <li><strong>Lý do lựa chọn nâng cấp từ <code>ESP32</code> (danh sách đăng ký) lên <code>ESP32-S3 (N16R8)</code>:</strong>
+      <ul>
+        <li><em>Dung lượng bộ nhớ đệm đồ họa + BLE Dual-Role:</em> Khung hình màn hình <code>320×240 RGB565</code> cần <code>320 &times; 240 &times; 2 = 153.6 KB</code> bộ đệm RAM liên tục để chống nháy hình, cộng thêm ngăn xếp <code>BLE Dual-Role (Scanner + GATT Server)</code> tiêu tốn <code>~110 KB</code> RAM. Chip <code>ESP32-WROOM-32</code> đời đầu không có PSRAM dễ bị lỗi thiếu bộ nhớ (Out-of-Heap), trong khi module <strong><code>ESP32-S3 N16R8</code> tích hợp sẵn <code>8 MB Octal PSRAM</code> và <code>16 MB Flash</code></strong> với mức giá tương đương (~140.000đ).</li>
+        <li><em>Phần cứng BLE 5.0 &amp; Native USB:</em> <code>ESP32-S3</code> dùng bộ thu phát <strong>BLE 5.0 thuần túy</strong> có độ nhạy thu cao hơn (<code>-97 dBm</code>) giúp bắt sóng van lốp bánh sau ổn định hơn <code>ESP32</code> (BT 4.2), đồng thời tích hợp sẵn giao tiếp <code>Native USB Serial/JTAG</code> tiện lợi và tin cậy.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>6. Kết quả mô phỏng trên Wokwi và giải thích nguồn dữ liệu mô phỏng</h2>
+  <p>Do nền tảng <strong>Wokwi không mô phỏng phần cứng thu phát sóng vô tuyến Bluetooth BLE</strong>, để kiểm chứng toàn diện thuật toán xử lý, giao diện hiển thị và cơ cấu chấp hành trước khi lắp mạch thật, dữ liệu đầu vào trong mô phỏng Wokwi được thiết lập minh bạch như sau:</p>
+  <ul>
+    <li><strong>Nguồn dữ liệu áp suất lốp (TPMS) trong mô phỏng:</strong> Được lấy từ <strong>02 biến trở xoay tương tự (Potentiometer)</strong> nối vào hai chân <code>GPIO4</code> (giả lập Lốp trước) và <code>GPIO5</code> (giả lập Lốp sau) của <code>ESP32-S3</code> trên Wokwi, quy đổi tuyến tính giá trị ADC 12-bit (<code>0 – 4095</code> ứng với <code>0 – 3.3V</code>) sang dải áp suất <code>0.0 – 4.0 bar</code>. (Trên sơ đồ nguyên lý và PCB mạch thật, hai chân <code>GPIO4, GPIO5</code> để trống không nối).</li>
+    <li><strong>Nguồn dữ liệu dẫn đường (Navigation) trong mô phỏng:</strong> Nhận gói tin JSON thời gian thực từ trang WebApp bản đồ mở <code>phone_nav_webapp.html</code> (<code>OpenStreetMap / OSRM</code>) truyền qua mạng <strong><code>WiFi ảo (Wokwi-GUEST)</code> + giao thức <code>MQTT (broker.hivemq.com</code>, topic <code>tnut/k245480106014/hud/nav)</code></strong>, đồng thời hỗ trợ nhập lệnh kiểm thử trực tiếp qua cửa sổ <code>UART Serial Monitor</code>.</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="cell">
+      <img src="../03_ThietKe/MoPhong_Wokwi/01_CheDo1_DanDuong_FullMap.png" alt="Chế độ 1 Dẫn đường Full Map" />
+      <div class="cell-cap">Hình 4a. Chế độ 1: Dẫn đường Full Map (~80%) + Thanh TPMS đáy</div>
+    </div>
+    <div class="cell">
+      <img src="../03_ThietKe/MoPhong_Wokwi/02_CheDo2_DiHangNgay_TPMS.png" alt="Chế độ 2 Đi hàng ngày Full TPMS" />
+      <div class="cell-cap">Hình 4b. Chế độ 2: Đi hàng ngày giám sát 2 lốp an toàn (2.2 &amp; 2.3 bar)</div>
+    </div>
+    <div class="cell">
+      <img src="../03_ThietKe/MoPhong_Wokwi/03_CheDo3_CaiDatNguong.png" alt="Chế độ 3 Cài ngưỡng từng lốp" />
+      <div class="cell-cap">Hình 4c. Chế độ 3: Cài đặt ngưỡng Min/Max riêng từng lốp bằng nút SW1</div>
+    </div>
+    <div class="cell">
+      <img src="../03_ThietKe/MoPhong_Wokwi/04_BaoDong_LopNonHoi_LED_Coi.png" alt="Báo động lốp non hơi LED1 đỏ và Còi kêu" />
+      <div class="cell-cap">Hình 4d. Lốp sau tụt áp 1.4 bar (&lt; 2.0 bar): Khung đỏ, LED1 sáng &amp; Còi kêu</div>
+    </div>
+  </div>
+
+  <p>Kết quả chạy mô phỏng thực tế trên Hình 4a–4d xác nhận: cả 03 chế độ hiển thị chuyển đổi mượt mà bằng nút nhấn <code>SW1 (GPIO15)</code>; cảm biến quang trở <code>LDR1 (GPIO7)</code> cập nhật tự động phần trăm độ sáng trên thanh trạng thái; và ngay khi giảm biến trở lốp sau xuống <code>1.4 bar</code> (thấp hơn ngưỡng tối thiểu <code>2.0 bar</code>), màn hình hiển thị cảnh báo đỏ <code>CANH BAO: NON HOI!</code>, đèn <code>LED1 (GPIO17)</code> phát sáng đỏ nhấp nháy và còi <code>BZ1 (GPIO16)</code> phát âm thanh báo động chính xác theo yêu cầu thiết kế.</p>
+
+  <table class="sign-table">
+    <tr>
+      <td>
+        <strong>Ý kiến Giảng viên hướng dẫn</strong><br>
+        <em>(Ký và ghi rõ họ tên)</em><br><br><br>
+        <strong>ThS. Đỗ Duy Cốp</strong>
+      </td>
+      <td>
+        <em>Thái Nguyên, ngày 30 tháng 12 năm 2026</em><br>
+        <strong>Sinh viên thực hiện</strong><br><br><br>
+        <strong>Nguyễn Hải Đăng</strong>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
